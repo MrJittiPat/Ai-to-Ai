@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #0a0e14;
+  color: #e6edf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #111821;
+  border-bottom: 1px solid #1e2a3a;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0f6fc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #7d8590;
+  font-weight: 400;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-size: 12px;
+  color: #9aa4ad;
+}
+
+#topic {
+  width: 320px;
+  max-width: 40vw;
+  padding: 6px 10px;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+#topic:focus {
+  border-color: #58a6ff;
+}
+
+#turns {
+  width: 56px;
+  padding: 6px 8px;
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  text-align: center;
+}
+
+.btn {
+  padding: 6px 14px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #21262d;
+  color: #e6edf3;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #30363d;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.start:not(:disabled):hover {
+  background: #238636;
+  border-color: #2ea043;
+}
+
+.btn.stop:not(:disabled):hover {
+  background: #da3633;
+  border-color: #f85149;
+}
+
+.btn.clear:hover {
+  background: #30363d;
+}
+
+.terminals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  height: calc(100% - 110px);
+  background: #1e2a3a;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  min-width: 0;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #111821;
+  border-bottom: 1px solid #1e2a3a;
+  font-size: 12px;
+  color: #9aa4ad;
+}
+
+.pane-title {
+  flex: 1;
+  font-weight: 500;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-gemini {
+  background: #4285f4;
+  box-shadow: 0 0 8px rgba(66, 133, 244, 0.6);
+}
+
+.dot-claude {
+  background: #d97706;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.6);
+}
+
+.status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #21262d;
+  color: #7d8590;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status.active {
+  background: #0969da;
+  color: #fff;
+}
+
+.status.done {
+  background: #238636;
+  color: #fff;
+}
+
+.xterm {
+  flex: 1;
+  padding: 8px;
+}
+
+.terminal-output {
+  flex: 1;
+  padding: 12px;
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e6edf3;
+  background: #0d1117;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.terminal-output .msg-gemini {
+  color: #58a6ff;
+  margin-bottom: 16px;
+  border-left: 3px solid #58a6ff;
+  padding-left: 10px;
+}
+
+.terminal-output .msg-claude {
+  color: #d29922;
+  margin-bottom: 16px;
+  border-left: 3px solid #d29922;
+  padding-left: 10px;
+}
+
+.terminal-output .msg-label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.footer {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #111821;
+  border-top: 1px solid #1e2a3a;
+  font-size: 12px;
+  color: #7d8590;
+}
+
+#turnIndicator {
+  color: #9aa4ad;
+}
+
+/* xterm overrides */
+.xterm .xterm-screen {
+  padding: 0;
+}
+
+.xterm-viewport {
+  background-color: #0d1117 !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .terminals {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  #topic {
+    width: 200px;
+  }
+}

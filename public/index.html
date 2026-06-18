@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-to-Ai — Gemini & Claude Split-Screen Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>AI-to-Ai <span class="subtitle">Gemini ↔ Claude via OpenRouter</span></h1>
+    <div class="controls">
+      <label for="topic">Starting topic:</label>
+      <input id="topic" type="text" value="Design a real-time collaborative code editor" />
+      <label for="turns">Turns:</label>
+      <input id="turns" type="number" min="1" max="20" value="6" />
+      <button id="startBtn" class="btn start">Start</button>
+      <button id="stopBtn" class="btn stop" disabled>Stop</button>
+      <button id="clearBtn" class="btn clear">Clear</button>
+    </div>
+  </header>
+
+  <main class="terminals">
+    <section class="pane gemini-pane">
+      <div class="pane-header">
+        <span class="dot dot-gemini"></span>
+        <span class="pane-title">nex-agi/nex-n2-pro:free — Senior System Architect</span>
+        <span class="status" id="geminiStatus">idle</span>
+      </div>
+      <div id="gemini" class="terminal-output"></div>
+    </section>
+    <section class="pane claude-pane">
+      <div class="pane-header">
+        <span class="dot dot-claude"></span>
+        <span class="pane-title">poolside/laguna-m.1:free — Expert Software Engineer</span>
+        <span class="status" id="claudeStatus">idle</span>
+      </div>
+      <div id="claude" class="terminal-output"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="turnIndicator">Ready</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
